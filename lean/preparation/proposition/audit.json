@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The pair (1,1) gives two rows and two columns while preserving all four choices of cell symbol.",
+      "clause": "grid-and-alphabet",
+      "conclusion": "The function type describes all rectangles of the stated dimensions over the given alphabet before the legality restriction.",
+      "definitions": "Fin (n + 1) indexes rows, Fin (k + 1) indexes columns, and the values of Fin 4 are precisely zero through three.",
+      "dependencies": "The ordered cell positions and possible entries use finite index types supplied by Mathlib.",
+      "hypotheses": "The grid receives the same n and k whose positivity is required by the target proposition.",
+      "nonvacuity": "A function assigning zero at each position witnesses the grid type. Legality then selects its own subtype.",
+      "quantifiers": "For each pair of positive indices the grid has one value at every row and column position.",
+      "scope_and_credit": "R. H. Hardin specifies this alphabet and rectangular shape in the A235289 heading at local line 131.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last block begins at row n-1 and column k-1 in zero-based cell coordinates. Its last cell is at row n and column k.",
+      "clause": "adjacent-block-legality",
+      "conclusion": "Integer main-diagonal sum minus integer antidiagonal sum is passed to Int.natAbs, which must equal four.",
+      "definitions": "The castSucc indices locate the first row and first column of the block. The succ indices locate their immediate successors.",
+      "dependencies": "Fin embeddings pick the four adjacent cells, while integer subtraction and Int.natAbs evaluate the unsigned stress.",
+      "hypotheses": "The per-block restriction is imposed on every array counted in the subtype for a positive pair of dimensions.",
+      "nonvacuity": "The rectangle with zeros on even parity cells and twos on odd parity cells gives absolute difference four in every block.",
+      "quantifiers": "For each grid the universal binders range over all i in Fin n and j in Fin k, precisely the possible upper-left corners.",
+      "scope_and_credit": "The A235289 heading imposes exactly this block condition. The displayed matrix identifies the four position labels.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At (1,1) the count is for literal two-by-two assignments and the source table displays twenty at that coordinate.",
+      "clause": "cardinality-of-literal-arrays",
+      "conclusion": "Every legal function contributes one element to the cardinality and the recurrence uses that cardinality as an integer.",
+      "definitions": "Nat.card measures the finite subtype of cell assignments satisfying Legal, and the count is coerced to the integers.",
+      "dependencies": "Mathlib supplies Nat.card, the finite function types and the natural-to-integer coercion for the signed recurrence.",
+      "hypotheses": "An assignment contributes precisely when the grid dimensions, four-symbol alphabet and all block conditions apply.",
+      "nonvacuity": "The alternating zero-and-two assignments give legal grids and the source examples supply additional instances.",
+      "quantifiers": "The count is defined for each index pair and includes every array satisfying the universal legality predicate.",
+      "scope_and_credit": "The A235289 heading counts arrays as cell assignments, consistent with the literal arrays shown in EXAMPLE.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The case of fixed coordinate one is included, with base pair (1,1) giving T(7,1) and T(1,7).",
+      "clause": "positive-domain-and-first-output",
+      "conclusion": "An output index is a positive base plus six in the varying coordinate. At base one the output index is seven.",
+      "definitions": "The symbols n and k are table indices, so the corresponding physical side lengths are one greater.",
+      "dependencies": "The table offsets and the lags determine the quantified domain and first recurrence output.",
+      "hypotheses": "OFFSET (1,1) starts the two table coordinates at one, which is equivalent to the two strict positivity hypotheses.",
+      "nonvacuity": "The hypotheses hold at (1,1), where the OEIS table begins and the legality predicate concerns a single block.",
+      "quantifiers": "The quantification is over arbitrary natural numbers n and k under the independent hypotheses 0 < n and 0 < k.",
+      "scope_and_credit": "A235289 OFFSET gives the two starting indices and the FORMULA explicitly includes the slice with k=1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With n=1 the first output is T(7,k), and with k=1 the shared recurrence also applies to the first column.",
+      "clause": "recurrence-in-first-index",
+      "conclusion": "At first-coordinate output n+6 the six preceding terms have coefficients 3, 3, -15, 4, 18, -12 in lag order.",
+      "definitions": "Every term is the integer cardinality of the four-symbol legal rectangular arrays at the indicated pair.",
+      "dependencies": "The FORMULA for k=2..7 gives the signed coefficients and its introductory parenthetical supplies the all-column claim.",
+      "hypotheses": "Both initial indices are positive, so all first-coordinate shifts and the fixed second coordinate stay in the table.",
+      "nonvacuity": "The admissible pair (1,1) yields the concrete output T(7,1) with the six source-table entries preceding it.",
+      "quantifiers": "For every positive n and k the first conjunct fixes k and relates the seven consecutive first-index entries.",
+      "scope_and_credit": "Hardin proposed the empirical column recurrence in A235289. The pinned result of TrureTuring proves this conjunct.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Base k=1 gives T(n,7), while n=1 gives the valid first row at all positive bases.",
+      "clause": "recurrence-in-second-index",
+      "conclusion": "At second-coordinate output k+6 the same coefficients 3, 3, -15, 4, 18, -12 appear in the same lag order.",
+      "definitions": "The same integer cardinality is evaluated with the shifting coordinate occupying the second argument.",
+      "dependencies": "The FORMULA says every row satisfies the common order-six rule. The Lean proposition includes that equality directly.",
+      "hypotheses": "Both indices are positive, so the six prior entries and the new output are in the domain of the table.",
+      "nonvacuity": "The base pair (1,1) gives the output T(1,7) from six earlier entries in the first row of the source table.",
+      "quantifiers": "For every positive n and k the second conjunct fixes n and relates the seven consecutive second-index entries.",
+      "scope_and_credit": "The all-row conjecture belongs to R. H. Hardin. The second conjunct of the cited TrureTuring theorem settles it.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "220017f676082b97fc7853456567b1b85e290c377025791d289a4611517f734a",
+  "repository": "lean4human/L4H-20261210-102042-A8DB-HardinA235289CommonSixthOrderRecurrence",
+  "reviewer_operation": "site-review-rwf97VyaZ9UU62gt3AJzD3Xuq58o7nNSuXbJDzbqbss",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The heading, OFFSET, empirical parenthetical and order-six formula in A235289 fix the objects, domain and both axes. The frozen README and Target cover fixed-position four-symbol rectangles, every adjacent block, both positive indices and both signed equalities. The diagonal order-seven recurrence, first-column order-three recurrence and variable-alphabet observation have their own source lines and are separate statements.",
+  "source_digest": "85cc99789ecf961ec30752f03fcb61cf052d1b27f5a8bc0e7aadd91239e4560b",
+  "target_id": "proposition"
+}
