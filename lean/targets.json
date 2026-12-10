@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-102042-A8DB-HardinA235289CommonSixthOrderRecurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For positive integers $n,k$, let $T(n,k)$ be the number of $(n+1)\\times(k+1)$ arrays with entries in $\\{0,1,2,3\\}$ such that every contiguous $2\\times2$ block $\\left(\\begin{smallmatrix}a&b\\\\c&d\\end{smallmatrix}\\right)$ satisfies $\\left|(a+d)-(b+c)\\right|=4$. Prove both identities for all $n,k\\ge 1$.\n\n$$\n\\begin{aligned}\nT(n+6,k) &= 3T(n+5,k)+3T(n+4,k)-15T(n+3,k)\\\\\n         &\\quad{}+4T(n+2,k)+18T(n+1,k)-12T(n,k),\\\\\nT(n,k+6) &= 3T(n,k+5)+3T(n,k+4)-15T(n,k+3)\\\\\n         &\\quad{}+4T(n,k+2)+18T(n,k+1)-12T(n,k).\n\\end{aligned}\n$$",
+          "title": "Hardin’s conjecture on the common sixth-order recurrence for constant-stress arrays (OEIS A235289)",
+          "value": "The same coefficients determine the rest of any row or column from its first six values."
+        },
+        "zh": {
+          "statement": "对正整数 $n,k$，令 $T(n,k)$ 表示满足下列条件的 $(n+1)\\times(k+1)$ 数组的个数。各元素均属于 $\\{0,1,2,3\\}$，且每个由相邻两行与相邻两列构成的 $2\\times2$ 子块 $\\left(\\begin{smallmatrix}a&b\\\\c&d\\end{smallmatrix}\\right)$ 都满足 $\\left|(a+d)-(b+c)\\right|=4$。证明对任意 $n,k\\ge 1$，下列两个等式均成立。\n\n$$\n\\begin{aligned}\nT(n+6,k) &= 3T(n+5,k)+3T(n+4,k)-15T(n+3,k)\\\\\n         &\\quad{}+4T(n+2,k)+18T(n+1,k)-12T(n,k),\\\\\nT(n,k+6) &= 3T(n,k+5)+3T(n,k+4)-15T(n,k+3)\\\\\n         &\\quad{}+4T(n,k+2)+18T(n,k+1)-12T(n,k).\n\\end{aligned}\n$$",
+          "title": "Hardin 的恒定应力数组共用六阶递推猜想（OEIS A235289）",
+          "value": "任一行或任一列的前六项给定后，都可用同一组系数确定其余各项。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "OEIS A235289, FORMULA, the parenthetical “apparently every row and column satisfies the same order 6 recurrence” and the formula labeled “k=2..7”.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin recorded the common row and column recurrence as an empirical conjecture in A235289. The cited TrureTuring Lean theorem proves both identities for all positive index pairs.",
+        "revision": "2bc7e1af5aa617200f07722df9c9106a08ba4d8f",
+        "sha256": "85cc99789ecf961ec30752f03fcb61cf052d1b27f5a8bc0e7aadd91239e4560b"
+      },
+      "state": "preparing",
+      "target_digest": "16b4236bb7e390d5ead93637e8ac584e599b32807f7c5808bb3c6f25461039bc"
+    }
+  }
 }
