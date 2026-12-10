@@ -24,6 +24,30 @@
           "value": "任一行或任一列的前六项给定后，都可用同一组系数确定其余各项。"
         }
       },
+      "review": {
+        "boundary_cases": "Index pair (1,1) gives the smallest rectangle and a single adjacent block. A varying base index of one gives output index seven on either axis.",
+        "correspondence": {
+          "conclusion": "The Lean conjunction varies the first and second indices respectively by six from a positive base and uses the lag coefficients 3, 3, -15, 4, 18, -12 in both components.",
+          "correspondence": "Fixing one coordinate and writing the published output index as the other coordinate plus six yields the exact displayed equalities, in the same order as the Lean conjunction.",
+          "definitions": "A grid assigns a Fin 4 value to each ordered pair of cell indices. Legal checks the absolute difference of the two diagonal sums at every adjacent block. Nat.card counts the legal subtype and is coerced to the integers.",
+          "hypotheses": "The original offset starts both table indices at one. The target quantifies over two naturals and assumes a strict lower bound of zero for each.",
+          "reviewer": "site-review-rwf97VyaZ9UU62gt3AJzD3Xuq58o7nNSuXbJDzbqbss",
+          "scope": "The source locator covers the shared recurrence across all positive slices, including the slice with fixed index one. The diagonal recurrence, the shorter first-column recurrence and the variable-alphabet observation are separate source coordinates.",
+          "source_statement": "The A235289 heading and OFFSET define the four-symbol rectangular count and its table indices. The FORMULA parenthetical asks for the common order-six rule given for k=2..7 along every row and column."
+        },
+        "dependencies": "The target uses finite index types, integer arithmetic and cardinality from Mathlib. The separate solution cites the fixed TrureTuring theorem at the corresponding pair of indices.",
+        "domains": "The indices lie in the positive naturals, cell values have natural representatives zero through three, and the recurrence is an equality of integers.",
+        "evidence": {
+          "audit_sha256": "6d25d799cc6c9ad2228c634b1566d0833f131f4d8048317aacb2fa248293183e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "220017f676082b97fc7853456567b1b85e290c377025791d289a4611517f734a"
+        },
+        "nonvacuity": "The pair (1,1) satisfies the hypotheses, and an alternating checkerboard of zeros and twos supplies a legal array on every permitted rectangle.",
+        "preparer": "site-publication-2bc7e1af5aa617200f07722df9c9106a08ba4d8f",
+        "reviewer": "site-review-rwf97VyaZ9UU62gt3AJzD3Xuq58o7nNSuXbJDzbqbss",
+        "source_sha256": "85cc99789ecf961ec30752f03fcb61cf052d1b27f5a8bc0e7aadd91239e4560b",
+        "target_digest": "16b4236bb7e390d5ead93637e8ac584e599b32807f7c5808bb3c6f25461039bc"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "2bc7e1af5aa617200f07722df9c9106a08ba4d8f",
         "sha256": "85cc99789ecf961ec30752f03fcb61cf052d1b27f5a8bc0e7aadd91239e4560b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "16b4236bb7e390d5ead93637e8ac584e599b32807f7c5808bb3c6f25461039bc"
     }
   }
