@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "the number of $(n+1)\\times(k+1)$ arrays with entries in $\\{0,1,2,3\\}$",
+      "id": "grid-and-alphabet",
+      "lean_fragment": "private abbrev hardinA235289Grid (n k : ℕ) := Fin (n + 1) → Fin (k + 1) → Fin 4",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "every contiguous $2\\times2$ block $\\left(\\begin{smallmatrix}a&b\\\\c&d\\end{smallmatrix}\\right)$ satisfies $\\left|(a+d)-(b+c)\\right|=4$",
+      "id": "adjacent-block-legality",
+      "lean_fragment": "private def hardinA235289Legal {n k : ℕ} (a : hardinA235289Grid n k) : Prop :=\n  ∀ (i : Fin n) (j : Fin k),\n    Int.natAbs (((a i.castSucc j.castSucc).val : ℤ) + ((a i.succ j.succ).val : ℤ) -\n      (((a i.castSucc j.succ).val : ℤ) + ((a i.succ j.castSucc).val : ℤ))) = 4",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Count arrays as assignments to fixed cells.",
+      "id": "cardinality-of-literal-arrays",
+      "lean_fragment": "private noncomputable def hardinA235289Count (n k : ℕ) : ℤ :=\n  Nat.card {a : hardinA235289Grid n k // hardinA235289Legal a}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The table starts at $T(1,1)$, so the recurrence starts at index $7$ along either varying dimension.",
+      "id": "positive-domain-and-first-output",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n k : ℕ), 0 < n → 0 < k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "T(n+6,k) &= 3T(n+5,k)+3T(n+4,k)-15T(n+3,k)\\\\\n         &\\quad{}+4T(n+2,k)+18T(n+1,k)-12T(n,k),\\\\",
+      "id": "recurrence-in-first-index",
+      "lean_fragment": "    (hardinA235289Count (n + 6) k =\n      3 * hardinA235289Count (n + 5) k + 3 * hardinA235289Count (n + 4) k -\n        15 * hardinA235289Count (n + 3) k + 4 * hardinA235289Count (n + 2) k +\n        18 * hardinA235289Count (n + 1) k - 12 * hardinA235289Count n k) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "T(n,k+6) &= 3T(n,k+5)+3T(n,k+4)-15T(n,k+3)\\\\\n         &\\quad{}+4T(n,k+2)+18T(n,k+1)-12T(n,k).",
+      "id": "recurrence-in-second-index",
+      "lean_fragment": "    (hardinA235289Count n (k + 6) =\n      3 * hardinA235289Count n (k + 5) + 3 * hardinA235289Count n (k + 4) -\n        15 * hardinA235289Count n (k + 3) + 4 * hardinA235289Count n (k + 2) +\n        18 * hardinA235289Count n (k + 1) - 12 * hardinA235289Count n k)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2bc7e1af5aa617200f07722df9c9106a08ba4d8f",
+  "reading": {
+    "en": {
+      "contribution": "The target states both signed recurrences for the counts of fixed-position four-symbol arrays at every positive index pair.",
+      "credit": "R. H. Hardin posed the empirical conjecture in OEIS A235289. The cited TrureTuring theorem gives the Lean proof of both identities.",
+      "motivation": "The empirical table suggests that a single six-lag rule extends every row and column of the rectangular count from its first six values.",
+      "statement": "For positive integers $n,k$, let $T(n,k)$ be the number of $(n+1)\\times(k+1)$ arrays with entries in $\\{0,1,2,3\\}$ such that every contiguous $2\\times2$ block $\\left(\\begin{smallmatrix}a&b\\\\c&d\\end{smallmatrix}\\right)$ satisfies $\\left|(a+d)-(b+c)\\right|=4$. Prove both identities for all $n,k\\ge 1$.\n\n$$\n\\begin{aligned}\nT(n+6,k) &= 3T(n+5,k)+3T(n+4,k)-15T(n+3,k)\\\\\n         &\\quad{}+4T(n+2,k)+18T(n+1,k)-12T(n,k),\\\\\nT(n,k+6) &= 3T(n,k+5)+3T(n,k+4)-15T(n,k+3)\\\\\n         &\\quad{}+4T(n,k+2)+18T(n,k+1)-12T(n,k).\n\\end{aligned}\n$$",
+      "title": "Hardin’s conjecture on the common sixth-order recurrence for constant-stress arrays (OEIS A235289)"
+    },
+    "zh": {
+      "contribution": "冻结命题对两个正下标下的四符号固定位置数组计数，形式化了沿两轴的带符号六阶递推。",
+      "credit": "R. H. Hardin 在 OEIS A235289 提出经验猜想。所引 TrureTuring 定理给出了两个恒等式的 Lean 证明。",
+      "motivation": "原条目的计数表提示，给定任一行或任一列的前六项后，都能用同一组系数求出后续各项。",
+      "statement": "对正整数 $n,k$，令 $T(n,k)$ 表示满足下列条件的 $(n+1)\\times(k+1)$ 数组的个数。各元素均属于 $\\{0,1,2,3\\}$，且每个由相邻两行与相邻两列构成的 $2\\times2$ 子块 $\\left(\\begin{smallmatrix}a&b\\\\c&d\\end{smallmatrix}\\right)$ 都满足 $\\left|(a+d)-(b+c)\\right|=4$。证明对任意 $n,k\\ge 1$，下列两个等式均成立。\n\n$$\n\\begin{aligned}\nT(n+6,k) &= 3T(n+5,k)+3T(n+4,k)-15T(n+3,k)\\\\\n         &\\quad{}+4T(n+2,k)+18T(n+1,k)-12T(n,k),\\\\\nT(n,k+6) &= 3T(n,k+5)+3T(n,k+4)-15T(n,k+3)\\\\\n         &\\quad{}+4T(n,k+2)+18T(n,k+1)-12T(n,k).\n\\end{aligned}\n$$",
+      "title": "Hardin 的恒定应力数组共用六阶递推猜想（OEIS A235289）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-102042-A8DB-HardinA235289CommonSixthOrderRecurrence",
+  "review_scope": {
+    "boundary_cases": "Index pair (1,1) gives the smallest rectangle and a single adjacent block. A varying base index of one gives output index seven on either axis.",
+    "correspondence": {
+      "conclusion": "The Lean conjunction varies the first and second indices respectively by six from a positive base and uses the lag coefficients 3, 3, -15, 4, 18, -12 in both components.",
+      "correspondence": "Fixing one coordinate and writing the published output index as the other coordinate plus six yields the exact displayed equalities, in the same order as the Lean conjunction.",
+      "definitions": "A grid assigns a Fin 4 value to each ordered pair of cell indices. Legal checks the absolute difference of the two diagonal sums at every adjacent block. Nat.card counts the legal subtype and is coerced to the integers.",
+      "hypotheses": "The original offset starts both table indices at one. The target quantifies over two naturals and assumes a strict lower bound of zero for each.",
+      "reviewer": "site-review-rwf97VyaZ9UU62gt3AJzD3Xuq58o7nNSuXbJDzbqbss",
+      "scope": "The source locator covers the shared recurrence across all positive slices, including the slice with fixed index one. The diagonal recurrence, the shorter first-column recurrence and the variable-alphabet observation are separate source coordinates.",
+      "source_statement": "The A235289 heading and OFFSET define the four-symbol rectangular count and its table indices. The FORMULA parenthetical asks for the common order-six rule given for k=2..7 along every row and column."
+    },
+    "dependencies": "The target uses finite index types, integer arithmetic and cardinality from Mathlib. The separate solution cites the fixed TrureTuring theorem at the corresponding pair of indices.",
+    "domains": "The indices lie in the positive naturals, cell values have natural representatives zero through three, and the recurrence is an equality of integers.",
+    "nonvacuity": "The pair (1,1) satisfies the hypotheses, and an alternating checkerboard of zeros and twos supplies a legal array on every permitted rectangle.",
+    "preparer": "site-publication-2bc7e1af5aa617200f07722df9c9106a08ba4d8f",
+    "reviewer": "site-review-rwf97VyaZ9UU62gt3AJzD3Xuq58o7nNSuXbJDzbqbss",
+    "source_sha256": "85cc99789ecf961ec30752f03fcb61cf052d1b27f5a8bc0e7aadd91239e4560b",
+    "target_digest": "16b4236bb7e390d5ead93637e8ac584e599b32807f7c5808bb3c6f25461039bc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "OEIS A235289, FORMULA, the parenthetical “apparently every row and column satisfies the same order 6 recurrence” and the formula labeled “k=2..7”.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin recorded the common row and column recurrence as an empirical conjecture in A235289. The cited TrureTuring Lean theorem proves both identities for all positive index pairs.",
+    "revision": "2bc7e1af5aa617200f07722df9c9106a08ba4d8f",
+    "sha256": "85cc99789ecf961ec30752f03fcb61cf052d1b27f5a8bc0e7aadd91239e4560b"
+  },
+  "source_digest": "85cc99789ecf961ec30752f03fcb61cf052d1b27f5a8bc0e7aadd91239e4560b",
+  "sources": {
+    "README.md": {
+      "sha256": "85cc99789ecf961ec30752f03fcb61cf052d1b27f5a8bc0e7aadd91239e4560b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nprivate abbrev hardinA235289Grid (n k : ℕ) := Fin (n + 1) → Fin (k + 1) → Fin 4\n\nprivate def hardinA235289Legal {n k : ℕ} (a : hardinA235289Grid n k) : Prop :=\n  ∀ (i : Fin n) (j : Fin k),\n    Int.natAbs (((a i.castSucc j.castSucc).val : ℤ) + ((a i.succ j.succ).val : ℤ) -\n      (((a i.castSucc j.succ).val : ℤ) + ((a i.succ j.castSucc).val : ℤ))) = 4\n\nprivate noncomputable def hardinA235289Count (n k : ℕ) : ℤ :=\n  Nat.card {a : hardinA235289Grid n k // hardinA235289Legal a}\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n k : ℕ), 0 < n → 0 < k →\n    (hardinA235289Count (n + 6) k =\n      3 * hardinA235289Count (n + 5) k + 3 * hardinA235289Count (n + 4) k -\n        15 * hardinA235289Count (n + 3) k + 4 * hardinA235289Count (n + 2) k +\n        18 * hardinA235289Count (n + 1) k - 12 * hardinA235289Count n k) ∧\n    (hardinA235289Count n (k + 6) =\n      3 * hardinA235289Count n (k + 5) + 3 * hardinA235289Count n (k + 4) -\n        15 * hardinA235289Count n (k + 3) + 4 * hardinA235289Count n (k + 2) +\n        18 * hardinA235289Count n (k + 1) - 12 * hardinA235289Count n k)\n",
+    "state": "preparing",
+    "target_digest": "16b4236bb7e390d5ead93637e8ac584e599b32807f7c5808bb3c6f25461039bc"
+  },
+  "target_id": "proposition"
+}
